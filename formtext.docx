@@ -1,0 +1,74 @@
+1. Problems found in the billing widget
+
+Security / Payment validation
+- The CVV field is missing. In my opinion, this is the most severe issue, because it is an important part of card payment verification.
+
+
+Usability
+- Card Type is preselected as Visa. I would avoid selecting a default card type, because users might continue with the wrong type. A better solution would be “Select card type” or automatic detection based on the card number.
+- The form includes both First Name and Cardholder Name, which may confuse users. I would rename Cardholder Name to “Name as shown on card”.
+- Payment Amount is displayed as 30.00, but no currency is shown. For a global SaaS company, this should be clear, for example “USD 30.00”.
+- “MI” is unclear. I would either remove it or rename it to “Middle Initial (optional)”.
+- Billing Street Address has two lines. This can be fine, but the second line should clearly be marked as optional, for example “Apartment / Suite / Unit (optional)”.
+
+Functional / International support
+- Expiration Year appears to be mandatory, while Expiration Month does not. Both should be mandatory.
+- State/Province may not be relevant for all global customers. The field should change based on the selected country, or become optional when not relevant.
+- There is no visible error area or example of how validation errors are shown to the user.
+
+Accessibility
+- Required fields rely mainly on red asterisks. Error messages should be clear, accessible, and connected to the relevant fields.
+
+
+Most severe issue and suggested product solution
+
+The most severe issue I found is the missing CVV field.
+
+Suggested solution:
+Add a required CVV field near the card number and expiration date fields. The field should accept only 3–4 digits, include a short helper text, and display a clear validation message if the value is missing or invalid.
+
+In addition, I would improve the payment section by detecting the card type automatically from the card number instead of using Visa as the default value.
+
+-----------------------------------------------------------
+
+
+2. Sample Test Cases
+
+TC1 - Successful Payment
+
+Steps:
+1. Fill all required fields with valid information.
+2. Enter a valid credit card number.
+3. Click Continue.
+
+Expected Result:
+The payment is processed successfully and the user is taken to a confirmation page or receives a success message.
+
+
+TC2 - Required Fields Validation
+
+Steps:
+1. Leave one or more required fields empty (for example Card Number or First Name).
+2. Click Continue.
+
+Expected Result:
+The form should not be submitted.
+The missing fields should be highlighted and a clear validation message should be displayed.
+
+
+TC3 - Invalid Credit Card Details
+
+Steps:
+1. Enter an invalid credit card number.
+2. Fill all other fields with valid information.
+3. Click Continue.
+
+Expected Result:
+The payment should not be processed.
+The user should receive a clear error message explaining that the card details are invalid.
+
+-----------------------------------------------------------
+
+Additional note:
+
+I would also verify whether the form performs validation while the user is typing (real-time validation), as this can improve the user experience and help prevent submission errors before clicking Continue.
