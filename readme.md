@@ -15,7 +15,7 @@
 ## Files Included
 - `contact-form.spec.js` — Playwright test script
 - `before-submit.png` — Screenshot taken before form submission
-- `formtext.docx` (answers regarding the qa part -  found issues, solutions and possible test cases of the form)
+- `formtext.docx` — answers regarding the qa part -  found issues, solutions and possible test cases of the form
 
 
 ## How to Run
